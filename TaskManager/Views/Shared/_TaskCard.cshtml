@@ -1,0 +1,25 @@
+﻿@model TaskP
+
+<div class="task-card @(Model.IsCompleted ? "completed" : "")">
+    <h3>
+        @Model.Name
+        @if (Model.IsCompleted)
+        {
+            <span>✔</span>
+        }
+    </h3>
+
+    <p>@Model.Description</p>
+
+    <form asp-action="FlipTask" method="post" class="inline">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit">
+            @(Model.IsCompleted ? "Undo" : "Complete")
+        </button>
+    </form>
+
+    <form asp-action="DeleteTask" method="post" class="inline">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" style="color:red;">Delete</button>
+    </form>
+</div>
